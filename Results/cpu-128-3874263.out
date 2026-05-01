@@ -1,0 +1,28 @@
+ERROR: Unable to locate a modulefile for 'mamba'
+Training on: cpu
+Epoch 10/100 | Loss: 1.1747
+Epoch 20/100 | Loss: 1.0344
+Epoch 30/100 | Loss: 0.9575
+Epoch 40/100 | Loss: 0.8273
+Epoch 50/100 | Loss: 0.7788
+Epoch 60/100 | Loss: 0.7648
+Epoch 70/100 | Loss: 0.7537
+Epoch 80/100 | Loss: 0.7468
+Epoch 90/100 | Loss: 0.7380
+Epoch 100/100 | Loss: 0.7264
+
+Training time on cpu: 42.35s
+Throughput: 55337 samples/sec 
+
+              precision    recall  f1-score   support
+
+           0       0.81      0.87      0.84      1751
+           1       0.66      0.63      0.65      1888
+           2       0.73      0.74      0.73      1952
+           3       0.41      0.31      0.35       248
+           4       0.43      0.76      0.55        21
+
+    accuracy                           0.72      5860
+   macro avg       0.61      0.66      0.62      5860
+weighted avg       0.72      0.72      0.72      5860
+

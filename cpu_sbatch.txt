@@ -1,0 +1,20 @@
+#!/bin/bash
+##
+#SBATCH --account=priority-csci-494-594-hpc
+#SBATCH --job-name=cpujob
+#SBATCH --partition=priority   # or general / compute (depends on cluster)
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=20G
+#SBATCH --time=0-00:30:00
+#SBATCH --output=cpu-512-%j.out
+#SBATCH --error=cpu-512-%j.err
+
+# --- environment ---
+module load mamba
+source ~/.bashrc
+conda activate avalanche-cpu
+
+# --- run ---
+python avalanche_classification_comparison.py --device cpu

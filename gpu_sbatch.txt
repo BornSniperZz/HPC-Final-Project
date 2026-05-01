@@ -1,0 +1,27 @@
+#!/bin/bash
+##
+#SBATCH --account=priority-csci-494-594-hpc             # priority account to use
+#SBATCH --job-name=cudajob               # job name
+#SBATCH --partition=gpupriority           # queue partition to run the job in
+#SBATCH --nodes=1                       # number of nodes to allocate
+#SBATCH --ntasks-per-node=1             # number of descrete tasks - keep at one except for MPI
+#SBATCH --cpus-per-task=4               # number of cores to allocate - do not allocate more than 16 cores per GPU
+#SBATCH --gres=gpu:a100:1
+#SBATCH --mem=20G                       # 2000 MB of Memory allocated - do not allocate more than 128000 MB mem per GPU
+#SBATCH --time=0-0:30:00         
+#SBATCH --output=gpu-128-%j.out
+#SBATCH --error=gpu-128-%j.err
+
+# --- modules ---
+module load CUDA/11.8.0
+module load mamba
+
+# --- environment ---
+source ~/.bashrc
+conda activate avalanche-gpu
+
+# --- safety ---
+export CUDA_VISIBLE_DEVICES=0
+
+# --- run ---
+python avalanche_classification_comparison.py

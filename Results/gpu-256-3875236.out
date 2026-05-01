@@ -1,0 +1,30 @@
+ERROR: Unable to locate a modulefile for 'mamba'
+True
+NVIDIA A100-SXM4-40GB
+Training on: cuda
+Epoch 10/100 | Loss: 1.3873
+Epoch 20/100 | Loss: 1.2128
+Epoch 30/100 | Loss: 1.0727
+Epoch 40/100 | Loss: 1.0172
+Epoch 50/100 | Loss: 0.9802
+Epoch 60/100 | Loss: 0.9649
+Epoch 70/100 | Loss: 0.9285
+Epoch 80/100 | Loss: 0.9034
+Epoch 90/100 | Loss: 0.8921
+Epoch 100/100 | Loss: 0.8856
+
+Training time on cuda: 14.33s
+Throughput: 163516 samples/sec 
+
+              precision    recall  f1-score   support
+
+           0       0.83      0.81      0.82      1751
+           1       0.64      0.56      0.60      1888
+           2       0.67      0.83      0.74      1952
+           3       0.46      0.17      0.25       248
+           4       0.00      0.00      0.00        21
+
+    accuracy                           0.70      5860
+   macro avg       0.52      0.47      0.48      5860
+weighted avg       0.70      0.70      0.69      5860
+
